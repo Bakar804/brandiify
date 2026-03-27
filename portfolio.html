@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Portfolio | Brandify – Designs That Convert</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0A0A0F;
+            color: #E5E5E5;
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Announcement Bar */
+        .announcement {
+            background: #1A1A2A;
+            color: #FFD966;
+            padding: 10px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            font-weight: 500;
+            font-size: 0.85rem;
+            border-bottom: 1px solid rgba(255, 217, 102, 0.2);
+        }
+
+        .announcement-track {
+            display: inline-block;
+            animation: scrollMarquee 20s linear infinite;
+            padding-left: 20px;
+        }
+
+        .announcement-track i {
+            margin: 0 12px;
+            color: #FFD966;
+        }
+
+        @keyframes scrollMarquee {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid #1F1F2A;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFD966, #FF9F4A);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #CCCCCC;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #FFD966;
+        }
+
+        .join-us-item a,
+        .login-item a {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .join-us-item a {
+            background: linear-gradient(135deg, #FFD966, #FF9F4A);
+            color: #0A0A0F !important;
+            box-shadow: 0 4px 12px rgba(255, 217, 102, 0.3);
+        }
+
+        .login-item a {
+            background: transparent;
+            border: 2px solid #FFD966;
+            color: #FFD966 !important;
+        }
+
+        /* Hero Section */
+        .portfolio-hero {
+            text-align: center;
+            padding: 70px 0 50px;
+        }
+
+        .portfolio-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF, #FFD966);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .portfolio-hero p {
+            font-size: 1.1rem;
+            color: #9AAEBF;
+            max-width: 650px;
+            margin: 0 auto 25px;
+        }
+
+        .hero-btn {
+            display: inline-block;
+            background: #FFD966;
+            color: #0A0A0F;
+            padding: 12px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .hero-btn:hover {
+            background: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        /* Category Section */
+        .category-section {
+            margin: 60px 0;
+        }
+
+        .category-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #FFFFFF;
+            border-left: 4px solid #FFD966;
+            padding-left: 20px;
+        }
+
+        .category-desc {
+            color: #9AAEBF;
+            margin-bottom: 30px;
+            padding-left: 24px;
+        }
+
+        /* Portfolio Grid */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        /* Blur Preview Card */
+        .portfolio-card {
+            background: #13131F;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid #2A2A35;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            border-color: #FFD966;
+        }
+
+        .image-container {
+            position: relative;
+            overflow: hidden;
+            height: 220px;
+        }
+
+        .preview-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        /* Blur Effect */
+        .blur-img {
+            filter: blur(8px);
+        }
+
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 15, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .portfolio-card:hover .overlay {
+            opacity: 1;
+        }
+
+        .unlock-icon {
+            background: #FFD966;
+            color: #0A0A0F;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            color: #FFD966;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .card-content h3 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+
+        .card-content p {
+            font-size: 0.85rem;
+            color: #9AAEBF;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .view-btn {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid #FFD966;
+            color: #FFD966;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .view-btn:hover {
+            background: #FFD966;
+            color: #0A0A0F;
+        }
+
+        /* External Links Section */
+        .external-links {
+            background: #0F0F18;
+            border-radius: 32px;
+            padding: 40px;
+            margin: 60px 0;
+            border: 1px solid #2A2A35;
+        }
+
+        .external-links h2 {
+            font-size: 1.6rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .link-card {
+            background: #13131F;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid #2A2A35;
+            transition: 0.2s;
+            text-decoration: none;
+            display: block;
+        }
+
+        .link-card:hover {
+            border-color: #FFD966;
+            transform: translateY(-4px);
+        }
+
+        .link-card i {
+            font-size: 2rem;
+            color: #FFD966;
+            margin-bottom: 12px;
+        }
+
+        .link-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #FFFFFF;
+        }
+
+        .link-card p {
+            font-size: 0.8rem;
+            color: #9AAEBF;
+        }
+
+        /* Modal Popup */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: #13131F;
+            border-radius: 32px;
+            padding: 40px;
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid #FFD966;
+            position: relative;
+        }
+
+        .modal-content i {
+            font-size: 3rem;
+            color: #FFD966;
+            margin-bottom: 20px;
+        }
+
+        .modal-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            color: #9AAEBF;
+            margin-bottom: 25px;
+        }
+
+        .request-btn {
+            background: #FFD966;
+            color: #0A0A0F;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+        .close-modal {
+            background: transparent;
+            border: 1px solid #FFD966;
+            color: #FFD966;
+            padding: 12px 28px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+
+        .close-x {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #9AAEBF;
+        }
+
+        .close-x:hover {
+            color: #FFD966;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 50px 0;
+            margin: 40px 0;
+            border-top: 1px solid #1F1F2A;
+            border-bottom: 1px solid #1F1F2A;
+        }
+
+        .cta-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: #FFD966;
+            color: #0A0A0F;
+            padding: 12px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        /* Footer */
+        .footer {
+            background: #06060C;
+            padding: 40px 0 30px;
+            border-top: 1px solid #1F1F2A;
+            margin-top: 40px;
+        }
+
+        .footer-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #FFD966;
+        }
+
+        .quick-links {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(3, auto);
+            gap: 12px 25px;
+        }
+
+        .quick-links a {
+            color: #BBBBBB;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .quick-links a:hover {
+            color: #FFD966;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #13131F;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #FFFFFF;
+            text-decoration: none;
+        }
+
+        .footer-copy {
+            text-align: center;
+            margin-top: 40px;
+            font-size: 0.7rem;
+            color: #6B6B7A;
+        }
+
+        @media (max-width: 900px) {
+            .portfolio-grid, .links-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 20px;
+            }
+            .portfolio-hero h1 {
+                font-size: 2rem;
+            }
+            .portfolio-grid, .links-grid {
+                grid-template-columns: 1fr;
+            }
+            .quick-links {
+                grid-template-columns: repeat(2, auto);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .footer-grid {
+                flex-direction: column;
+                text-align: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Announcement Bar -->
+    <div class="announcement">
+        <div class="announcement-track">
+            <i class="fas fa-star"></i> ✨ Full portfolio available on request | High-quality designs for your brand ✨ 
+            <i class="fas fa-lock"></i> Click any project to request access 
+            <i class="fas fa-arrow-right"></i> ✨ Available for freelance projects ✨
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Navbar -->
+        <div class="navbar">
+            <div class="logo">BRANDIFY</div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="portfolio.html" class="active">Portfolio</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="join-us-item"><a href="join.html"><i class="fas fa-user-plus"></i> Join Us</a></li>
+                <li class="login-item"><a href="login.html"><i class="fas fa-sign-in-alt"></i> Log In</a></li>
+            </ul>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="portfolio-hero">
+            <h1>Designs That Convert,<br>Not Just Look Good</h1>
+            <p>Explore selected work samples through previews & links. Full portfolio available on request.</p>
+            <a href="#work" class="hero-btn">Explore Portfolio →</a>
+        </div>
+
+        <!-- Category 1: YouTube Thumbnails -->
+        <div class="category-section" id="work">
+            <h2 class="category-title">🎬 YouTube Thumbnails</h2>
+            <p class="category-desc">High-CTR thumbnails designed to boost views and engagement</p>
+            <div class="portfolio-grid">
+                <div class="portfolio-card" data-project="Gaming Thumbnail">
+                    <div class="image-container">
+                        <img src="https://placehold.co/600x400/2A2A35/FFD966?text=Gaming+Thumbnail" class="preview-img blur-img" alt="Gaming Thumbnail">
+                        <div class="overlay">
+                            <div class="unlock-icon"><i class="fas fa-lock"></i></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-category">YouTube Thumbnail</div>
+                        <h3>Gaming Channel Thumbnail</h3>
+                        <p>High CTR thumbnail for gaming content creator | +45% click-through rate</p>
+                        <button class="view-btn" onclick="openModal('Gaming Thumbnail')">View Full Project →</button>
+                    </div>
+                </div>
+                <div class="portfolio-card" data-project="Vlog Thumbnail">
+                    <div class="image-container">
+                        <img src="https://placehold.co/600x400/2A2A35/FFD966?text=Vlog+Thumbnail" class="preview-img blur-img" alt="Vlog Thumbnail">
+                        <div class="overlay">
+                            <div class="unlock-icon"><i class="fas fa-lock"></i></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-category">YouTube Thumbnail</div>
+                        <h3>Vlog Series Thumbnail</h3>
+                        <p>Eye-catching design for travel vlogger | 500k+ views</p>
+                        <button class="view-btn" onclick="openModal('Vlog Thumbnail')">View Full Project →</button>
+                    </div>
+                </div>
+                <div class="portfolio-card" data-project="Educational Thumbnail">
+                    <div class="image-container">
+                        <img src="https://placehold.co/600x400/2A2A35/FFD966?text=Educational+Thumbnail" class="preview-img blur-img" alt="Educational Thumbnail">
+                        <div class="overlay">
+                            <div class="unlock-icon"><i class="fas fa-lock"></i></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-category">YouTube Thumbnail</div>
+                        <h3>Educational Channel</h3>
+                        <p>Clean and professional design for tutorial channel</p>
+                        <button class="view-btn" onclick="openModal('Educational Thumbnail')">View Full Project →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 2: Social Media Posts -->
+        <div class="category-section">
+            <h2 class="category-title">📱 Social Media Posts</h2>
+            <p class="category-desc">Engaging designs for Instagram, Facebook & LinkedIn</p>
+            <div class="portfolio-grid">
+                <div class="portfolio-card" data-project="Instagram Post">
+                    <div class="image-container">
+                        <img src="https://placehold.co/600x400/2A2A35/FFD966?text=Instagram+Post" class="preview-img blur-img" alt="Instagram Post">
+                        <div class="overlay">
+                            <div class="unlock-icon"><i class="fas fa-lock"></i></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-category">Social Media</div>
+                        <h3>Fashion Brand Post</h3>
+                        <p>Instagram carousel design for clothing brand | +200% engagement</p>
+                        <button class="view-btn" onclick="openModal('Instagram Post')">View Full Project →</button>
+                    </div>
+                </div>
+                <div class="portfolio-card" data-project="Facebook Ad">
+                    <div class="image-container">
+                        <img src="https://placehold.co/600x400/2A2A35/FFD966?text=Facebook+Ad" class="preview-img blur-img" alt="Facebook Ad">
+                        <div class="overlay">
+                            <div class="unlock-icon"><i class="fas fa-lock"></i></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-category">Social Media</div>
+                        <h3>Facebook Ad Creative</h3>
+                        <p>Conversion-focused ad design for e-commerce store</p>
+                        <button class="view-btn" onclick="openModal('Facebook Ad')">View Full Project →</button>
+                    </div>
+                </div>
+                <div class="portfolio-card" data-project="LinkedIn Banner">
+                    <div class="image-container">
+                        <img src="https://placehold.co/600x400/2A2A35/FFD966?text=LinkedIn+Banner" class="preview-img blur-img" alt="LinkedIn Banner">
+                        <div class="overlay">
+                            <div class="unlock-icon"><i class="fas fa-lock"></i></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-category">Social Media</div>
+                        <h3>LinkedIn Company Banner</h3>
+                        <p>Professional banner for B2B company profile</p>
+                        <button class="view-btn" onclick="openModal('LinkedIn Banner')">View Full Project →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Category 3: Flyers & Posters -->
+        <div class="category-section">
+            <h2 class="category-title">📄 Flyers & Posters</h2>
+            <p class="category-desc">Print-ready designs for events, promotions & businesses</p>
+            <div class="portfolio-grid">
+                <div class="portfolio-card" data-project="Event Flyer">
+                    <div class="image-container">
+                        <img src="https://placehold.co/600x400/2A2A35/FFD966?text=Event+Flyer" class="preview-img blur-img" alt="Event Flyer">
+                        <div class="overlay">
+                            <div class="unlock-icon"><i class="fas fa-lock"></i></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-category">Flyer Design</div>
+                        <h3>Music Festival Flyer</h3>
+                        <p>Bold, energetic design for annual music event</p>
+                        <button class="view-btn" onclick="openModal('Event Flyer')">View Full Project →</button>
+                    </div>
+                </div>
+                <div class="portfolio-card" data-project="Restaurant Poster">
+                    <div class="image-container">
+                        <img src="https://placehold.co/600x400/2A2A35/FFD966?text=Restaurant+Poster" class="preview-img blur-img" alt="Restaurant Poster">
+                        <div class="overlay">
+                            <div class="unlock-icon"><i class="fas fa-lock"></i></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-category">Poster Design</div>
+                        <h3>Restaurant Menu Poster</h3>
+                        <p>Elegant poster design for fine dining restaurant</p>
+                        <button class="view-btn" onclick="openModal('Restaurant Poster')">View Full Project →</button>
+                    </div>
+                </div>
+                <div class="portfolio-card" data-project="Business Flyer">
+                    <div class="image-container">
+                        <img src="https://placehold.co/600x400/2A2A35/FFD966?text=Business+Flyer" class="preview-img blur-img" alt="Business Flyer">
+                        <div class="overlay">
+                            <div class="unlock-icon"><i class="fas fa-lock"></i></div>
+                        </div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-category">Flyer Design</div>
+                        <h3>Corporate Event Flyer</h3>
+                        <p>Professional design for business conference</p>
+                        <button class="view-btn" onclick="openModal('Business Flyer')">View Full Project →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- External Links Section -->
+        <div class="external-links">
+            <h2>🔗 View More Work</h2>
+            <div class="links-grid">
+                <a href="https://www.behance.net/Brandiify" target="_blank" class="link-card">
+                    <i class="fab fa-behance"></i>
+                    <h3>Behance Portfolio</h3>
+                    <p>View complete projects & case studies</p>
+                </a>
+                <a href="#" class="link-card" onclick="openModal()">
+                    <i class="fab fa-google-drive"></i>
+                    <h3>Google Drive</h3>
+                    <p>Full portfolio (request access)</p>
+                </a>
+                <a href="hire.html" class="link-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Hire Me</h3>
+                    <p>Let's work together on your project</p>
+                </a>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section">
+            <h3>Ready to elevate your brand?</h3>
+            <p>Get custom designs that convert and make your brand stand out.</p>
+            <a href="hire.html" class="cta-btn">Hire Me →</a>
+        </div>
+    </div>
+
+    <!-- Modal Popup -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-x" onclick="closeModal()">&times;</span>
+            <i class="fas fa-lock"></i>
+            <h3>Full Design Available on Request</h3>
+            <p id="modalProject">Complete portfolio is private. Request access to view full case studies.</p>
+            <button class="request-btn" onclick="requestAccess()">Request Access</button>
+            <button class="close-modal" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-logo">BRANDIFY</div>
+                    <p style="margin-top: 8px; font-size: 0.8rem;">Design that Elevate Your Brand</p>
+                </div>
+                <div>
+                    <h4 style="color:#FFD966; font-size: 0.9rem; margin-bottom: 12px;">Quick Links</h4>
+                    <ul class="quick-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="portfolio.html">Portfolio</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="hire.html">Hire Me</a></li>
+                        <li><a href="join.html">Join Us</a></li>
+                        <li><a href="login.html">Log In</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color:#FFD966; font-size: 0.9rem; margin-bottom: 12px;">Contact</h4>
+                    <p style="font-size: 0.8rem;"><i class="fas fa-phone"></i> +923416031279</p>
+                    <p style="font-size: 0.8rem;"><i class="fas fa-envelope"></i> Brandefy.pk@gmail.com</p>
+                </div>
+                <div>
+                    <h4 style="color:#FFD966; font-size: 0.9rem; margin-bottom: 12px;">Follow</h4>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/brandefy.pk/" target="_blank" class="social-icon instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.facebook.com/Brandefy.pk" target="_blank" class="social-icon facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://linktr.ee/Brandify.pk" target="_blank" class="social-icon linktree"><i class="fas fa-tree"></i></a>
+                        <a href="https://www.linkedin.com/in/brandefy" target="_blank" class="social-icon linkedin"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.behance.net/Brandiify" target="_blank" class="social-icon behance"><i class="fab fa-behance"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copy">© 2026 Brandify — Designer for Business Growth. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        function openModal(projectName) {
+            const modal = document.getElementById('modal');
+            const modalProject = document.getElementById('modalProject');
+            if (projectName) {
+                modalProject.innerHTML = `"${projectName}" - Full design available on request. Contact me to view complete portfolio.`;
+            } else {
+                modalProject.innerHTML = 'Complete portfolio is private. Request access to view full case studies.';
+            }
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+
+        function requestAccess() {
+            closeModal();
+            window.location.href = 'contact.html';
+        }
+
+        // Close modal on outside click
+        window.onclick = function(event) {
+            const modal = document.getElementById('modal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
